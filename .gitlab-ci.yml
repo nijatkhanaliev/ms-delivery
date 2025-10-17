@@ -1,3 +1,9 @@
+stages:
+  - build
+  - test
+  - build-image
+  - deploy
+
 variables:
   IMAGE_NAME: registry.gitlab.com/nijatkhanaliev/ms-delivery
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
