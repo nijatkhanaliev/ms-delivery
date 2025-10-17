@@ -10,7 +10,7 @@ variables:
   DOCKER_HOST: tcp://docker:2375
   DOCKER_TLS_CERTDIR: ""
   TESTCONTAINERS_RYUK_DISABLED: "true"
-  TESTCONTAINERS_CHECKS_DISABLE: "true"
+
 
 before_script:
   - export GRADLE_USER_HOME=$GRADLE_USER_HOME
@@ -30,16 +30,16 @@ build:
 
 test:
   stage: test
-  image: gradle:8.4-jdk21
+  image: docker:24.0.2
   services:
     - name: docker:24.0.2-dind
       alias: docker
   variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-    TESTCONTAINERS_RYUK_DISABLED: "true"
-    TESTCONTAINERS_CHECKS_DISABLE: "true"
+      DOCKER_HOST: tcp://docker:2375
+      DOCKER_TLS_CERTDIR: ""
+      TESTCONTAINERS_RYUK_DISABLED: "true"
   script:
+    - docker info
     - gradle test
   rules:
     - if: '$CI_COMMIT_BRANCH'
