@@ -34,10 +34,15 @@ test:
   services:
     - name: docker:24.0.2-dind
       alias: docker
+    - name: postgres:17
+      alias: db
   variables:
       DOCKER_HOST: tcp://docker:2375
       DOCKER_TLS_CERTDIR: ""
       TESTCONTAINERS_RYUK_DISABLED: "true"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5439/demo
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: admin
   script:
     - gradle test
   rules:
