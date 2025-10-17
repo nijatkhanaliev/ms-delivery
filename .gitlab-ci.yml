@@ -7,10 +7,6 @@ stages:
 variables:
   IMAGE_NAME: registry.gitlab.com/nijatkhanaliev/ms-delivery
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
-  DOCKER_HOST: tcp://docker:2375
-  DOCKER_TLS_CERTDIR: ""
-  TESTCONTAINERS_RYUK_DISABLED: "true"
-
 
 before_script:
   - export GRADLE_USER_HOME=$GRADLE_USER_HOME
@@ -31,18 +27,6 @@ build:
 test:
   stage: test
   image: gradle:8.4-jdk21
-  services:
-    - name: docker:24.0.2-dind
-      alias: docker
-    - name: postgres:17
-      alias: db
-  variables:
-      DOCKER_HOST: tcp://docker:2375
-      DOCKER_TLS_CERTDIR: ""
-      TESTCONTAINERS_RYUK_DISABLED: "true"
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/deliverydb
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: admin
   script:
     - gradle test
   rules:
