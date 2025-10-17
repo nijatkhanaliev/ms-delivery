@@ -39,7 +39,6 @@ test:
       DOCKER_TLS_CERTDIR: ""
       TESTCONTAINERS_RYUK_DISABLED: "true"
   script:
-    - docker info
     - gradle test
   rules:
     - if: '$CI_COMMIT_BRANCH'
