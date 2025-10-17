@@ -30,7 +30,7 @@ build:
 
 test:
   stage: test
-  image: docker:24.0.2
+  image: gradle:8.4-jdk21
   services:
     - name: docker:24.0.2-dind
       alias: docker
