@@ -12,12 +12,12 @@ import static com.company.config.RabbitMQConfig.ORDER_CONFIRMED_QUEUE;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class OrderConfirmedConsumer {
+public class MessageConsumer {
 
     private final DeliveryService deliveryService;
 
     @RabbitListener(queues = ORDER_CONFIRMED_QUEUE)
-    private void consume(OrderConfirmedEvent event) {
+    private void consumeOrderConfirmed(OrderConfirmedEvent event) {
         deliveryService.scheduleDelivery(event);
     }
 

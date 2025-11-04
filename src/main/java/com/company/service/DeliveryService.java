@@ -2,7 +2,7 @@ package com.company.service;
 
 import com.company.dao.entity.Delivery;
 import com.company.dao.repository.DeliveryRepository;
-import com.company.messaging.DeliveryCompletedProducer;
+import com.company.messaging.MessageProducer;
 import com.company.model.event.DeliveryCompletedEvent;
 import com.company.model.event.OrderConfirmedEvent;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +22,7 @@ import static java.time.temporal.ChronoUnit.SECONDS;
 @RequiredArgsConstructor
 public class DeliveryService {
     private final DeliveryRepository deliveryRepository;
-    private final DeliveryCompletedProducer deliveryCompletedProducer;
+    private final MessageProducer messageProducer;
 
     public void scheduleDelivery(OrderConfirmedEvent event) {
         log.info("Scheduling delivery, orderId {}", event.getOrderId());
@@ -42,7 +42,7 @@ public class DeliveryService {
                     .orderId(orderId)
                     .userId(userId)
                     .build();
-            deliveryCompletedProducer.send(deliveryCompletedEvent);
+            messageProducer.send(deliveryCompletedEvent);
         } catch (InterruptedException e) {
             log.error("Delivery processing failed. orderId {}, message '{}'", orderId, e.getMessage());
             delivery.setStatus(FAILED);

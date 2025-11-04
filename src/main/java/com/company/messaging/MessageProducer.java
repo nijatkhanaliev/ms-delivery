@@ -12,7 +12,7 @@ import static com.company.config.RabbitMQConfig.ORDER_EXCHANGE;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class DeliveryCompletedProducer {
+public class MessageProducer {
 
     private final RabbitTemplate rabbitTemplate;
 
